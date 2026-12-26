@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Sidenote — Quiet Reading & Margin Notes",
   "version": "1.1.0",
-  "description": "A calm, local-first reading companion for blogs, newsletters, and PDFs. Highlight any passage for inline margin explanations, save full articles and ideas, and review with sealed questions.",
+  "description": "Calm, local-first margin notes for blogs, newsletters & PDFs. Inline explanations, full article saves, and sealed review quizzes.",
   "permissions": [
     "sidePanel",
     "activeTab",
