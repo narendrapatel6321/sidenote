@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build & release artifacts
+dist/
+release/
+
+# Local-only tests, QA, docs & scripts (not published to repo)
+docs/
+e2e/
+scripts/
+src/lib/__tests__/
+QA_CHARTER.md
+STORE_LISTING.md
+vitest.config.ts
+playwright.config.ts
+.pw-ext-profile/
+.pw-inline-profile/
+.pw-store-profile/
+test-results/
+playwright-report/
+.qa-tmp/
+
+# Secrets & local env
+.env
+.env.*
+*.pem
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

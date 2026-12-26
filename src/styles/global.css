@@ -1,0 +1,394 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d6cec2 transparent;
+  }
+
+  html.dark * {
+    scrollbar-color: #363941 transparent;
+  }
+}
+
+/* Light editorial paper surfaces */
+.bg-white {
+  background-color: #fdfcf9;
+}
+
+.markdown-prose {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #1f1e1c;
+}
+
+.markdown-prose p {
+  margin-bottom: 0.6em;
+}
+
+.markdown-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-prose ul,
+.markdown-prose ol {
+  margin: 0.45em 0 0.65em 1.25em;
+}
+
+.markdown-prose ul {
+  list-style-type: disc;
+}
+
+.markdown-prose ol {
+  list-style-type: decimal;
+}
+
+.markdown-prose li {
+  margin-bottom: 0.25em;
+}
+
+.markdown-prose strong {
+  font-weight: 600;
+  color: #181715;
+}
+
+.markdown-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82em;
+  background: #efe9df;
+  color: #2c2824;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.markdown-prose pre {
+  background: #1f1e1c;
+  color: #f8f5ef;
+  padding: 0.75em 0.9em;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.6em 0;
+}
+
+.markdown-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.markdown-prose blockquote {
+  border-left: 2.5px solid #8c4a32;
+  padding-left: 0.8em;
+  color: #57524c;
+  margin: 0.55em 0;
+  font-family: Georgia, "Iowan Old Style", ui-serif, serif;
+}
+
+.markdown-prose h1,
+.markdown-prose h2,
+.markdown-prose h3,
+.markdown-prose h4 {
+  font-weight: 600;
+  margin: 0.8em 0 0.35em;
+  line-height: 1.3;
+  color: #1f1e1c;
+}
+
+/* PDF.js interactive text layer (pages stay crisp white in both modes) */
+.pdf-page-container {
+  position: relative;
+  margin: 0 auto 1.25rem;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(31, 30, 28, 0.08), 0 0 0 1px rgba(31, 30, 28, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.25;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+}
+
+.pdf-text-layer span,
+.pdf-text-layer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.pdf-text-layer ::selection {
+  background: rgba(140, 74, 50, 0.35);
+}
+
+/* ============================================================================
+   Option B — Crisp Minimal Dark Mode (#141517 / #1C1D21 / #2B2D33 + monochrome)
+   PDF page canvases stay pure white for crisp diagrams & math.
+   ============================================================================ */
+html.dark,
+html.dark body {
+  background-color: #141517 !important;
+  color: #e6e7eb;
+}
+
+html.dark .bg-paper {
+  background-color: #141517 !important;
+}
+
+html.dark .bg-\[\#ECE8E1\] {
+  background-color: #0e0f11 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #1c1d21 !important;
+}
+
+html.dark .bg-stone-50,
+html.dark .bg-zinc-50,
+html.dark .bg-zinc-50\/70,
+html.dark .bg-zinc-50\/80 {
+  background-color: #212328 !important;
+}
+
+html.dark .bg-zinc-100,
+html.dark .bg-stone-100 {
+  background-color: #282a31 !important;
+}
+
+html.dark .bg-accent-muted,
+html.dark .bg-accent-muted\/30,
+html.dark .bg-accent-muted\/40,
+html.dark .bg-accent-muted\/50,
+html.dark .bg-accent-muted\/60,
+html.dark .bg-accent-muted\/70,
+html.dark .bg-warm-soft,
+html.dark .bg-warm-soft\/50,
+html.dark .bg-warm-soft\/60,
+html.dark .bg-warm-soft\/70,
+html.dark .bg-warm-soft\/80 {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.dark .bg-accent-soft {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .bg-amber-50 {
+  background-color: rgba(217, 119, 6, 0.14) !important;
+}
+
+html.dark .bg-rose-50 {
+  background-color: rgba(225, 29, 72, 0.16) !important;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+html.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+html.dark .bg-teal-50,
+html.dark .bg-teal-100 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+/* Hairline borders */
+html.dark .border-stone-200,
+html.dark .border-zinc-200,
+html.dark .border-zinc-100,
+html.dark .border-stone-100 {
+  border-color: #2b2d33 !important;
+}
+
+html.dark .border-stone-300,
+html.dark .border-zinc-300 {
+  border-color: #3a3d46 !important;
+}
+
+html.dark .border-accent,
+html.dark .border-accent\/40,
+html.dark .border-accent\/30,
+html.dark .border-accent\/20 {
+  border-color: rgba(244, 244, 245, 0.35) !important;
+}
+
+html.dark .border-amber-200,
+html.dark .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.32) !important;
+}
+
+html.dark .border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.32) !important;
+}
+
+html.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.32) !important;
+}
+
+html.dark .border-teal-200 {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Typography & crisp monochrome hierarchy */
+html.dark .text-ink,
+html.dark .text-zinc-900,
+html.dark .text-zinc-800 {
+  color: #f4f4f5 !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-zinc-700 {
+  color: #d4d6dc !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-zinc-600,
+html.dark .text-stone-600 {
+  color: #9a9ca6 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-zinc-500,
+html.dark .text-stone-500,
+html.dark .text-zinc-400 {
+  color: #828591 !important;
+}
+
+html.dark .text-accent,
+html.dark .text-warm {
+  color: #f4f4f5 !important;
+}
+
+html.dark .text-amber-900,
+html.dark .text-amber-800 {
+  color: #fde68a !important;
+}
+
+html.dark .text-rose-800,
+html.dark .text-rose-700 {
+  color: #fda4af !important;
+}
+
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .text-teal-900,
+html.dark .text-teal-800 {
+  color: #e6e7eb !important;
+}
+
+html.dark .text-blue-800 {
+  color: #93c5fd !important;
+}
+
+/* Monochrome white-on-dark primary buttons (Option B) */
+html.dark .bg-accent {
+  background-color: #f4f4f5 !important;
+  color: #141517 !important;
+  border-color: #f4f4f5 !important;
+}
+html.dark .bg-accent:hover,
+html.dark .hover\:bg-accent-hover:hover {
+  background-color: #e4e4e7 !important;
+  color: #141517 !important;
+}
+html.dark .bg-accent.text-white,
+html.dark .bg-accent span {
+  color: #141517 !important;
+}
+html.dark .bg-ink {
+  background-color: #2c2f37 !important;
+  color: #f4f4f5 !important;
+}
+
+html.dark .hover\:bg-stone-50:hover,
+html.dark .hover\:bg-zinc-50:hover,
+html.dark .hover\:bg-stone-100:hover,
+html.dark .hover\:bg-zinc-100:hover {
+  background-color: #2a2c34 !important;
+}
+
+html.dark .hover\:bg-accent-muted:hover,
+html.dark .hover\:bg-warm-soft:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .hover\:bg-rose-50:hover {
+  background-color: rgba(244, 63, 94, 0.2) !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #16171a;
+  color: #f4f4f5;
+  border-color: #343740;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7c7f8c !important;
+}
+
+html.dark code {
+  background-color: #282a31;
+  color: #e6e7eb;
+}
+
+html.dark .markdown-prose {
+  color: #e6e7eb;
+}
+
+html.dark .markdown-prose strong,
+html.dark .markdown-prose h1,
+html.dark .markdown-prose h2,
+html.dark .markdown-prose h3,
+html.dark .markdown-prose h4 {
+  color: #f8f9fa;
+}
+
+html.dark .markdown-prose code {
+  background: #282a31;
+  color: #e6e7eb;
+}
+
+html.dark .markdown-prose pre {
+  background: #0d0e11;
+  border: 1px solid #2b2d33;
+}
+
+html.dark .markdown-prose blockquote {
+  color: #a1a4b0;
+  border-left-color: #6b7280;
+}
+
+/* Keep PDF pages uninverted crisp white */
+html.dark .pdf-page-container {
+  background: #ffffff !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+}
